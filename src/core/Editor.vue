@@ -99,6 +99,21 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue'])
 
+let lastEmittedHTML = ''
+let updateTimeout = null
+
+const emitUpdate = (editorInstance) => {
+  if (updateTimeout) {
+    clearTimeout(updateTimeout)
+  }
+  updateTimeout = setTimeout(() => {
+    if (!editorInstance) return
+    const html = editorInstance.getHTML()
+    lastEmittedHTML = html
+    emit('update:modelValue', html)
+  }, 150)
+}
+
 const isSystemDark = ref(false)
 
 const updateSystemTheme = () => {
@@ -121,6 +136,9 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  if (updateTimeout) {
+    clearTimeout(updateTimeout)
+  }
   if (themeObserver) {
     themeObserver.disconnect()
   }
@@ -227,11 +245,7 @@ const editor = useEditor({
   },
   content: props.modelValue,
   onUpdate: ({ editor }) => {
-    // Pega o HTML gerado
-    const html = editor.getHTML()
-
-    // Emite para o pai
-    emit('update:modelValue', html)
+    emitUpdate(editor)
   },
 
 
@@ -312,9 +326,12 @@ watch(() => props.locale, (newLocale) => {
   }
 }, { immediate: true })
 watch(() => props.modelValue, (newValue) => {
-  // Só atualiza se o conteúdo for diferente para evitar loop infinito
+  if (newValue === lastEmittedHTML) {
+    return
+  }
   const isSame = editor.value.getHTML() === newValue
   if (!isSame) {
+    lastEmittedHTML = newValue
     editor.value.commands.setContent(newValue, false)
   }
 })
@@ -377,6 +394,13 @@ const updateImageUrls = (replacements) => {
   }
 }
 const getHTML = () => {
+  if (updateTimeout) {
+    clearTimeout(updateTimeout)
+    if (editor.value) {
+      lastEmittedHTML = editor.value.getHTML()
+      emit('update:modelValue', lastEmittedHTML)
+    }
+  }
   return editor.value ? editor.value.getHTML() : ''
 }
 const isEmpty = () => {

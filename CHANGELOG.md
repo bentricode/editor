@@ -1,5 +1,22 @@
 # Changelog
 
+# [1.12.0](https://github.com/bentricode/editor/compare/v1.11.0...v1.12.0) (2026-12-04)
+
+
+### Bug Fixes
+
+* **estilo:** negrito e itálico herdam a cor aplicada ao texto ([6536f25](https://github.com/bentricode/editor/commit/6536f25651c7d28647aa36b59b34a0d397c2d7f6))
+
+
+### Features
+
+* **cores:** refaz o botão de remover cor com ícone, largura total e rótulos curtos ([e4dea03](https://github.com/bentricode/editor/commit/e4dea03bad045dcdb86917c2b7f0be627487ed12))
+
+
+### Performance Improvements
+
+* adiciona debounce de 150ms no emitUpdate do editor ([da8750a](https://github.com/bentricode/editor/commit/da8750ad06cb61c505599a8966378538b71e1344))
+
 # [1.11.0](https://github.com/bentricode/editor/compare/v1.10.1...v1.11.0) (2026-09-28)
 
 

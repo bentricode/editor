@@ -50,7 +50,8 @@
             "name": "Colors",
             "text": "Text color",
             "highlight": "Highlight color",
-            "reset": "Default / Remove color",
+            "reset": "Remove color",
+            "resetHighlight": "Remove highlight",
             "custom": "Custom"
         },
         "table": {

@@ -50,7 +50,8 @@
             "name": "Cores",
             "text": "Cor do texto",
             "highlight": "Cor de destaque / fundo",
-            "reset": "Padrão / Remover cor",
+            "reset": "Remover cor",
+            "resetHighlight": "Remover destaque",
             "custom": "Personalizada"
         },
         "table": {

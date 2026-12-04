@@ -36,14 +36,15 @@
               />
               <span class="color-picker-text">{{ t('header.color.custom') }}</span>
             </label>
-            <button
-              class="color-clear-btn"
-              type="button"
-              @click="clearTextColor(); close()"
-            >
-              {{ t('header.color.reset') }}
-            </button>
           </div>
+          <button
+            class="color-clear-btn"
+            type="button"
+            @click="clearTextColor(); close()"
+          >
+            <svg class="color-clear-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M5.7 5.7l12.6 12.6" /></svg>
+            <span>{{ t('header.color.reset') }}</span>
+          </button>
         </div>
 
         <div class="color-divider"></div>
@@ -70,14 +71,15 @@
               />
               <span class="color-picker-text">{{ t('header.color.custom') }}</span>
             </label>
-            <button
-              class="color-clear-btn"
-              type="button"
-              @click="clearHighlight(); close()"
-            >
-              {{ t('header.color.reset') }}
-            </button>
           </div>
+          <button
+            class="color-clear-btn"
+            type="button"
+            @click="clearHighlight(); close()"
+          >
+            <svg class="color-clear-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M5.7 5.7l12.6 12.6" /></svg>
+            <span>{{ t('header.color.resetHighlight') }}</span>
+          </button>
         </div>
       </div>
     </template>
